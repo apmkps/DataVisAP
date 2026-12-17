@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doris Duke Foundation co-funders network</title>
+<meta name="claude:search" content="An interactive map of the funders that share grant programs with the Doris Duke Foundation. Each ring is a program holding its funders; ringed dots are funders in more than one program. Filter by program area or year and click a dot or a ring for details and sources. Also called a funders network or co-funding map.">
+<style>
+/* Plan. Three grounds: Midnight for the opening and the close, White for the charts, Fog for reading and tables.
+   Signal yellow marks figures and links on Midnight only; it never stands for data. Four hues mean the four program areas.
+   Display: Big Shoulders Display. Text: IBM Plex Sans. One fixed theme: the charts always sit on a light ground. */
+@font-face{font-family:"Big Shoulders Display";src:url("fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 700;font-display:swap}
+:root{color-scheme:light;--midnight:#0e1a2b;--white:#ffffff;--fog:#eef1f4;--signal:#ffd23f;
+  --paper:#ffffff;--ink:#14202b;--ink2:#51606e;--rule:#cfd6dd;--wash:rgba(20,32,43,.06);--link:#7c8894;
+  --c-arts:#257de0;--c-child:#f47230;--c-env:#00b894;--c-med:#AA3377;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--text:"IBM Plex Sans","Segoe UI",Arial,sans-serif}
+.zone.dark{--paper:#0e1a2b;--ink:#f2f5f8;--ink2:#b8c4d0;--rule:#2c3d54;--wash:rgba(242,245,248,.08)}
+.zone.fog{--paper:#eef1f4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--midnight);color:#14202b;font:16px/1.55 var(--text)}
+.zone{background:var(--paper);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 20px 48px}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.7vw,46px);line-height:1;font-weight:800;letter-spacing:.004em;max-width:22em}
+.how{color:var(--ink2);margin:10px 0 0;max-width:66ch}
+.srcline{color:var(--ink2);font-size:13px;margin:10px 0 0;max-width:80ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header .wrap{padding-top:52px;padding-bottom:50px}
+h1{font-size:clamp(42px,7.2vw,88px);line-height:.94;font-weight:800;letter-spacing:.002em;max-width:13.5em}
+.takes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 30px;margin:36px 0 0;padding:0;list-style:none}
+.takes b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,66px);line-height:.95;color:var(--signal);white-space:nowrap}
+.takes span{display:block;margin-top:8px;color:var(--ink2);font-size:15px;line-height:1.4;max-width:30ch}
+@media (max-width:860px){.takes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:380px){.takes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="zone dark"><div class="wrap">
+  <h1 id="title">__H1__</h1>
+  <ul class="takes" id="takes">__TAKEAWAYS__</ul>
+</div></header>
+
+<style>
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:20px 0 12px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%}
+.ctl>.lab,.ctl>label{color:var(--ink2);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--rule);background:transparent;border-radius:4px;padding:5px 11px 5px 8px;cursor:pointer;min-height:36px}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.chip[aria-pressed="true"]{border-color:var(--ink)}
+.chip[aria-pressed="false"]{color:var(--ink2);text-decoration:line-through}
+.chip[aria-pressed="false"] i{opacity:.35}
+.chip:hover,.btn:hover{background:var(--wash)}
+select{border:1.5px solid var(--rule);background:var(--paper);border-radius:4px;padding:6px 8px;min-height:36px;min-width:0;width:min(100%,340px)}
+input[type=range]{width:150px;accent-color:var(--ink)}
+output{font-family:var(--display);font-weight:800;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.btn{border:1.5px solid var(--rule);background:transparent;border-radius:4px;padding:5px 12px;cursor:pointer;min-height:36px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start}
+.graph{position:relative}
+#svg{display:block;width:100%;touch-action:pan-y;cursor:default}
+#svg.hot{cursor:pointer}
+.status{margin:0;font-size:14px;color:var(--ink2)}
+.zoom{position:absolute;right:0;top:0;display:flex;gap:6px}
+.zoom .btn{width:36px;padding:0;font-size:19px;line-height:1;background:var(--paper)}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink2);pointer-events:none;padding:20px;text-align:center}
+.key{display:flex;flex-wrap:wrap;gap:2px 18px;margin:10px 0 0;padding:0;font-size:13px;color:var(--ink2);align-items:center}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.spoke,.tie{stroke:var(--link);vector-effect:non-scaling-stroke;stroke-linecap:round}
+.spoke{stroke-opacity:.42}
+.tie{stroke-opacity:.8}
+.ringc{fill-opacity:.09;stroke-width:1.8px;vector-effect:non-scaling-stroke}
+.ring.hl .ringc{fill-opacity:.2;stroke-width:3px}
+.plab text{font-size:12px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round}
+.node .halo{fill:none;stroke:var(--paper);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.node .band{fill:none;stroke:var(--ink);stroke-width:1.6px;vector-effect:non-scaling-stroke}
+.node .sel{fill:none;stroke:var(--ink);stroke-width:2.4px;vector-effect:non-scaling-stroke;display:none}
+.node.selected .sel{display:block}
+.node .hubdot{fill:var(--midnight)}
+.node .hollow{fill:var(--paper);stroke-width:1.9px;vector-effect:non-scaling-stroke}
+.flab text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;display:none}
+.flab.on text,#svg.zoomed .flab:not(.dim) text{display:block}
+.flab.strong text{font-weight:700}
+.dim{opacity:.16}
+.off{display:none}
+#panel{background:var(--fog);padding:18px 20px;min-height:220px}
+#panel h3{font-family:var(--display);font-size:30px;line-height:1;font-weight:800;margin:0 0 8px}
+#panel h4{font-size:13px;font-weight:700;color:var(--ink2);margin:16px 0 4px}
+#panel p{margin:0 0 8px}
+#panel .muted{color:var(--ink2);font-size:14px}
+#panel ul{list-style:none;margin:0;padding:0}
+#panel li{border-top:1px solid var(--rule)}
+#panel li:first-child{border-top:0}
+.rowbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;background:none;border:0;padding:7px 2px;cursor:pointer}
+.rowbtn:hover{background:var(--wash)}
+.rowbtn .n{text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+.rowbtn .m{color:var(--ink2);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.plain{padding:7px 2px;display:block}
+.back{background:none;border:0;padding:0 0 10px;cursor:pointer;color:var(--ink2);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.back:hover{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2);margin-right:12px}
+.tag i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.warn{font-weight:700;color:var(--ink)}
+.src a{display:block;padding:3px 0}
+.tip{position:fixed;pointer-events:none;background:var(--midnight);color:#f2f5f8;border-radius:3px;padding:7px 10px;font-size:13px;line-height:1.35;max-width:240px;z-index:5}
+.tip b{display:block;font-weight:700;color:var(--signal)}
+@media (min-width:861px){#panel{max-height:770px;overflow:auto}}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="zone white" aria-labelledby="neth"><div class="wrap">
+  <h2 id="neth">__NET_TITLE__</h2>
+  <p class="how">Each ring is a program and holds the funders that back only that program. A ringed dot is a funder in more than one program, joined by a line to each. A bigger dot is a larger endowment; a hollow dot has no figure. A thicker line is a larger program in dollars, not a larger gift from that funder. Click a dot or a ring for details.</p>
+  <div class="controls" aria-label="Filters">
+    <div class="ctl"><span class="lab" id="arealab">Program area</span><span id="chips" role="group" aria-labelledby="arealab" class="ctl"></span></div>
+    <div class="ctl"><label for="program">Program</label><select id="program"></select></div>
+    <div class="ctl"><label for="year">Show programs through</label><input type="range" id="year" step="1"><output id="yearOut" for="year"></output></div>
+    <div class="ctl"><button class="btn" id="reset" type="button">Reset</button></div>
+  </div>
+  <div class="stage">
+    <div>
+      <div class="graph" id="graph">
+        <svg id="svg" role="img" aria-labelledby="neth svgdesc"><desc id="svgdesc">Network diagram. The table further down lists the same programs and funders.</desc></svg>
+        <div class="zoom"><button class="btn" id="zin" type="button" aria-label="Zoom in">+</button><button class="btn" id="zout" type="button" aria-label="Zoom out">&minus;</button></div>
+        <div class="empty" id="empty" hidden>No program matches these filters. Turn a program area back on or move the year slider.</div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <p class="key" id="key"></p>
+      <p class="srcline">__SRC__</p>
+    </div>
+    <aside id="panel" aria-live="polite" aria-label="Details"></aside>
+  </div>
+</div></section>
+
+<style>
+.chartbox{background:var(--white);padding:14px 16px 10px;margin-top:20px;--paper:#ffffff}
+#bub{display:block;width:100%}
+#bub .axis line{stroke:var(--rule)}
+#bub .axis text{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+#bub .lead{stroke:var(--ink2);stroke-width:1px}
+#bub .b circle{fill-opacity:.88;stroke:var(--paper);stroke-width:2px;cursor:pointer}
+#bub .b.cur circle{stroke:var(--ink);stroke-width:2.4px}
+#bub .bl{font-size:12px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.scroll{overflow-x:auto;margin-top:22px;background:var(--white);padding:4px 16px 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--rule)}
+thead th{border-top:0;color:var(--ink2);font-weight:700;font-size:13px;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:22px}
+tr.hidden td{opacity:.4}
+tr.current td{background:var(--fog)}
+td .linkbtn{background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+td .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+td.area{white-space:nowrap}
+td.check{min-width:240px;color:var(--ink2)}
+td.srcs a{display:block;min-width:170px}
+@media (max-width:640px){
+  .scroll{overflow:visible;padding:0 14px}
+  table,tbody,tr,td{display:block;width:auto}
+  thead{position:absolute;left:-9999px}
+  tr{border-top:1px solid var(--rule);padding:10px 0}
+  tbody tr:first-child{border-top:0}
+  td{border:0;padding:3px 0;text-align:left!important}
+  td::before{content:attr(data-l) ": ";color:var(--ink2);font-size:13px}
+  td.name::before{content:none}
+  td.srcs a{display:inline;margin-right:10px}
+  td.check{min-width:0}
+}
+</style>
+<section class="zone fog" aria-labelledby="progh"><div class="wrap">
+  <h2 id="progh">__PROG_TITLE__</h2>
+  <p class="how">Each circle is a program, placed at its year and sized by its number of funders. The year is when the program was launched, announced or first reported; the table says which. Click a circle to see the program in the network.</p>
+  <div class="chartbox"><svg id="bub" role="img" aria-label="__BUB_ALT__"></svg></div>
+  <p class="srcline">__SRC__</p>
+  <div class="scroll"><table id="ptable"></table></div>
+</div></section>
+
+<style>
+.cannot ul{margin:16px 0 0;padding:0 0 0 20px;max-width:70ch}
+.cannot li{margin:0 0 8px}
+.cannot li::marker{color:var(--signal)}
+.next{margin:30px 0 0;font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1}
+.next a{color:var(--signal)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);color:var(--ink2);font-size:14px;max-width:80ch}
+footer p{margin:0 0 8px}
+</style>
+<section class="zone dark cannot" aria-labelledby="canth"><div class="wrap">
+  <h2 id="canth">What the data cannot say</h2>
+  <ul>__CANNOT__</ul>
+  <p class="next"><a href="how-claude-built-this.html">Next: how Claude built this page</a></p>
+  <footer>
+    <p>__PROVENANCE__</p>
+    <p>Sources checked: __CHECKED__. Last updated: __UPDATED__.</p>
+  </footer>
+</div></section>
+
+</main>
+<div class="tip" id="tip" hidden></div>
+<script src="d3.min.js"></script>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var HUB = DATA.meta.hub, AREAS = DATA.meta.areas, programs = DATA.programs;
+  var CVAR = { "Arts": "var(--c-arts)", "Child Well-being": "var(--c-child)", "Environment": "var(--c-env)", "Medical Research": "var(--c-med)" };
+  var WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+  var NS = "http://www.w3.org/2000/svg";
+  var byId = new Map(programs.map(function (p) { return [p.id, p]; }));
+
+  // ---- funders, rings and lines, all derived from the program list ---------------------------
+  var fmap = new Map();
+  programs.forEach(function (p) {
+    p.uncertain = /^Uncertain/.test(p.check);
+    p.funders.forEach(function (name) {
+      if (!fmap.has(name)) fmap.set(name, { id: name, programs: [] });
+      fmap.get(name).programs.push(p);
+    });
+  });
+  var ENDOW = DATA.meta.endowments || {};
+  function rEndow(b) { return b == null ? 4.6 : 4 + 2.9 * Math.sqrt(b); }       // dot area grows with the endowment, in $ billions
+  function wOf(p) { return p.amount_musd == null ? 1.3 : 1 + 1.1 * Math.log10(Math.max(1, p.amount_musd)); }   // line width, on a log scale of $ millions
+  function money(b) { return b >= 1 ? "$" + (Math.round(b * 100) / 100) + " billion" : "$" + Math.round(b * 1000) + " million"; }
+  var funders = Array.from(fmap.values()), hub = fmap.get(HUB);
+  funders.forEach(function (f) {
+    f.isHub = f === hub; f.repeat = !f.isHub && f.programs.length > 1; f.label = f.isHub ? f.id : f.id.replace(/ Foundation$/, "");
+    var en = ENDOW[f.id]; f.endow = en ? en[0] : null; f.endowNote = en ? en[1] : null; f.r0 = rEndow(f.endow);
+    f.areas = AREAS.filter(function (a) { return f.programs.some(function (p) { return p.area === a; }); });
+  });
+  var others = funders.filter(function (f) { return !f.isHub; });
+  var repeats = others.filter(function (f) { return f.repeat; });
+  programs.forEach(function (p) {
+    p.members = p.funders.map(function (n) { return fmap.get(n); });
+    p.excl = p.members.filter(function (f) { return !f.isHub && !f.repeat; }).sort(function (a, b) { return a.id.localeCompare(b.id); });
+    p.R = p.excl.length === 0 ? 11 : Math.max(15, Math.sqrt(d3.sum(p.excl, function (f) { return Math.pow(f.r0 + 2.4, 2); }) / 0.66) + 4);   // room for its dots
+    p.excl.forEach(function (f) { f.home = p; });
+  });
+  var ties = []; repeats.forEach(function (f) { f.programs.forEach(function (p) { ties.push({ f: f, p: p }); }); });
+
+  var Y0 = d3.min(programs, function (p) { return p.year; }), Y1 = d3.max(programs, function (p) { return p.year; });
+  var state = { areas: new Set(AREAS), year: Y1, program: null, funder: null, hover: null, hoverP: null };
+  var K = 1, W = 0, H = 0, cx = 0, cy = 0, quad = null, narrow = false;
+
+  // ---- small DOM helper (text only, never innerHTML with data) -------------------------------
+  function h(tag, attrs) {
+    var el = document.createElement(tag), i, k;
+    for (k in (attrs || {})) {
+      if (k === "class") el.className = attrs[k];
+      else if (k === "on") for (var ev in attrs.on) el.addEventListener(ev, attrs.on[ev]);
+      else el.setAttribute(k, attrs[k]);
+    }
+    for (i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null) continue; el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }
+    return el;
+  }
+  function s(tag, attrs) { var el = document.createElementNS(NS, tag); for (var k in (attrs || {})) el.setAttribute(k, attrs[k]); return el; }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function dot(area) { return h("i", { style: "background:" + CVAR[area] }); }
+  // ---- controls ----------------------------------------------------------------------------
+  var chips = document.getElementById("chips");
+  AREAS.forEach(function (a) {
+    chips.appendChild(h("button", { class: "chip", type: "button", "aria-pressed": "true", "data-area": a, on: { click: function () {
+      if (state.areas.has(a)) state.areas.delete(a); else state.areas.add(a);
+      render();
+    } } }, dot(a), a));
+  });
+  var sel = document.getElementById("program");
+  sel.appendChild(h("option", { value: "" }, "All programs"));
+  programs.slice().sort(function (x, y) { return x.name.localeCompare(y.name); }).forEach(function (p) { sel.appendChild(h("option", { value: p.id }, p.name + " (" + p.year + ")")); });
+  sel.addEventListener("change", function () { pickProgram(sel.value || null); });
+  var yr = document.getElementById("year"), yrOut = document.getElementById("yearOut");
+  yr.min = Y0; yr.max = Y1; yr.value = Y1;
+  yr.addEventListener("input", function () { state.year = +yr.value; render(); });
+  document.getElementById("reset").addEventListener("click", function () {
+    state.areas = new Set(AREAS); state.year = Y1; state.program = null; state.funder = null; state.hover = null; state.hoverP = null;
+    yr.value = Y1; svg.transition().duration(250).call(zoom.transform, d3.zoomIdentity);
+    render();
+  });
+  function pickProgram(id) { state.program = id; state.funder = null; render(); }
+  function pickFunder(id) { state.funder = id === HUB ? null : id; state.program = null; render(); }
+
+  // ---- svg scaffolding ---------------------------------------------------------------------
+  var graph = document.getElementById("graph"), tip = document.getElementById("tip");
+  var svg = d3.select("#svg"), layer = svg.append("g");
+  var spokeSel = layer.append("g").selectAll("line").data(programs).join("line").attr("class", "spoke")
+    .style("stroke-width", function (p) { return wOf(p) + "px"; }).style("stroke-dasharray", function (p) { return p.amount_musd == null ? "2 5" : null; });
+  var tieSel = layer.append("g").selectAll("line").data(ties).join("line").attr("class", "tie")
+    .style("stroke-width", function (t) { return wOf(t.p) + "px"; }).style("stroke-dasharray", function (t) { return t.p.amount_musd == null ? "2 5" : null; });
+  var ringSel = layer.append("g").selectAll("g").data(programs).join("g").attr("class", "ring");
+  ringSel.append("circle").attr("class", "ringc").attr("r", function (p) { return p.R; }).style("fill", function (p) { return CVAR[p.area]; }).style("stroke", function (p) { return CVAR[p.area]; });
+  var nodeSel = layer.append("g").selectAll("g").data(funders).join("g").attr("class", "node");
+  nodeSel.each(function (d) {
+    var g = d3.select(this);
+    if (d.isHub) g.append("circle").attr("r", 1).attr("class", "hubdot");
+    else if (d.endow == null) g.append("circle").attr("r", 1).attr("class", "hollow").style("stroke", CVAR[d.areas[0]]);
+    else if (d.areas.length === 1) g.append("circle").attr("r", 1).style("fill", CVAR[d.areas[0]]);
+    else { g.append("path").attr("d", "M0,-1A1,1 0 0,0 0,1Z").style("fill", CVAR[d.areas[0]]); g.append("path").attr("d", "M0,-1A1,1 0 0,1 0,1Z").style("fill", CVAR[d.areas[1]]); }
+    if (d.endow != null) g.append("circle").attr("r", 1).attr("class", "halo");
+    if (d.repeat) g.append("circle").attr("r", 1 + 3.4 / d.r0).attr("class", "band");
+    g.append("circle").attr("r", 1 + (d.repeat ? 7 : 4.5) / d.r0).attr("class", "sel");
+  });
+  var plabSel = layer.append("g").selectAll("g").data(programs).join("g").attr("class", "plab");
+  plabSel.append("text");
+  var flabSel = layer.append("g").selectAll("g").data(funders).join("g").attr("class", "flab");
+  flabSel.append("text");
+
+  var zoom = d3.zoom().scaleExtent([0.7, 6])
+    .filter(function (e) {
+      if (e.type === "wheel") return e.ctrlKey || e.metaKey;            // plain wheel keeps scrolling the page
+      if (e.type.indexOf("touch") === 0) return e.touches.length > 1;   // one finger scrolls, two fingers move the map
+      return !e.button;
+    })
+    .on("zoom", function (e) { layer.attr("transform", e.transform); K = e.transform.k; place(); hideTip(); });
+  svg.call(zoom).on("dblclick.zoom", null);
+  document.getElementById("zin").addEventListener("click", function () { svg.transition().duration(200).call(zoom.scaleBy, 1.5); });
+  document.getElementById("zout").addEventListener("click", function () { svg.transition().duration(200).call(zoom.scaleBy, 1 / 1.5); });
+
+  // ---- layout: fixed for a given size, so filtering never moves anything ----------------------
+  function wrapName(name, max) {
+    var words = name.split(" "), lines = [], cur = "";
+    words.forEach(function (w) { if (cur && (cur + " " + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; });
+    if (cur) lines.push(cur); return lines;
+  }
+  function layout() {
+    W = Math.max(300, Math.floor(graph.clientWidth)); narrow = W < 640; H = narrow ? 920 : 730;
+    svg.attr("viewBox", "0 0 " + W + " " + H).attr("height", H);
+    cx = W / 2; cy = H / 2;
+    var cw = narrow ? 5.9 : 6.5, maxc = narrow ? 15 : 21, Rmax = d3.max(programs, function (p) { return p.R; });
+    funders.forEach(function (f) { f.flines = wrapName(f.label, narrow ? 14 : 40); f.fw = d3.max(f.flines, function (t) { return t.length; }) * cw + 6; f.fh = f.flines.length * 13 + 3; });
+    flabSel.each(function (f) { var t = d3.select(this).select("text"); t.selectAll("tspan").remove(); f.flines.forEach(function (ln) { t.append("tspan").text(ln); }); });
+    programs.forEach(function (p) { p.lines = wrapName(p.name, maxc); p.lwF = d3.max(p.lines, function (t) { return t.length; }) * cw + 6; p.lh = p.lines.length * 14; });
+    // the programs sit on one oval around the foundation, in a fixed order that keeps each area together
+    var rx = narrow ? W / 2 - Rmax - 8 : Math.min(W / 2 - Rmax - 138, (H / 2) * 1.35), ry = H / 2 - (narrow ? Rmax + 50 : 84);
+    var N = 1440, tab = [0], px = cx + rx, py = cy;
+    for (var k = 1; k <= N; k++) { var th = k / N * 2 * Math.PI, qx = cx + rx * Math.cos(th), qy = cy + ry * Math.sin(th); tab.push(tab[k - 1] + Math.hypot(qx - px, qy - py)); px = qx; py = qy; }
+    var L = tab[N];
+    function at(sv) { sv = ((sv % L) + L) % L; var lo = 0, hi = N; while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (tab[mid] <= sv) lo = mid; else hi = mid; }
+      var th = (lo + (sv - tab[lo]) / (tab[hi] - tab[lo])) / N * 2 * Math.PI; return [cx + rx * Math.cos(th), cy + ry * Math.sin(th), Math.cos(th), Math.sin(th)]; }
+    var order = (DATA.meta.ring_order || []).map(function (id) { return byId.get(id); }).filter(Boolean);
+    programs.forEach(function (p) { if (order.indexOf(p) < 0) order.push(p); });
+    var firstArea = order[0].area, nFirst = 0; while (nFirst < order.length && order[nFirst].area === firstArea) nFirst++;
+    var centre = tab[Math.round((narrow ? 0.75 : 0.5) * N)];   // middle of the first area: left on a wide screen, top on a phone
+    order.forEach(function (p) { p.fp = 2 * p.R + 18; p.c = 1; p.sn = 0; });
+    for (var pass = 0; pass < 4; pass++) {
+      var F = d3.sum(order, function (p) { return p.fp; }), scale = L / F, acc = 0, firstF = d3.sum(order.slice(0, nFirst), function (p) { return p.fp; }) * scale, s0 = centre - firstF / 2;
+      order.forEach(function (p) { var q = at(s0 + (acc + p.fp / 2) * scale); acc += p.fp; p.x = q[0]; p.y = q[1]; p.c = q[2]; p.sn = q[3];
+        p.mode = (!narrow && Math.abs(p.c) >= 0.5) ? (p.c < 0 ? "l" : "r") : (p.sn < 0 ? "t" : "b");
+        p.fp = (p.mode === "l" || p.mode === "r") ? Math.max(2 * p.R + 14, p.lh + 12)
+          : Math.max(2 * p.R + 14, p.lwF + 12) * Math.abs(p.sn) + (2 * p.R + p.lh + 18) * Math.abs(p.c); });
+    }
+    // label geometry, in pixels around the ring centre (kK = zoom): [x0, y0, x1, y1] and anchor
+    programs.forEach(function (p) {
+      p.ldx = 0;
+      if (p.mode === "t" || p.mode === "b") p.ldx = Math.max(p.lwF / 2 + 3, Math.min(W - p.lwF / 2 - 3, p.x)) - p.x;
+      p.box = plbox(p, 1).map(function (v, i) { return v + (i % 2 ? p.y : p.x); });
+    });
+    // funders in more than one program sit on an inner orbit, in the direction of their programs
+    hub.x = cx; hub.y = cy;
+    repeats.forEach(function (f) {
+      f.kind = "f";
+      var mx = d3.mean(f.programs, function (p) { return p.x; }) - cx, my = d3.mean(f.programs, function (p) { return p.y; }) - cy;
+      f.tx = cx + mx * (narrow ? 0.56 : 0.6); f.ty = cy + my * (narrow ? 0.56 : 0.6); f.x = f.tx; f.y = f.ty; f.vx = 0; f.vy = 0;
+    });
+    var anchor = { kind: "h", x: cx, y: cy, fx: cx, fy: cy };
+    var walls = programs.map(function (p) { return { kind: "p", x: p.x, y: p.y, fx: p.x, fy: p.y, R: p.R }; });   // rings are fixed; dots must stay out of them
+    var sim = d3.forceSimulation([anchor].concat(repeats, walls)).stop()
+      .force("x", d3.forceX(function (d) { return d.kind === "f" ? d.tx : d.x; }).strength(function (d) { return d.kind === "f" ? 0.25 : 0; }))
+      .force("y", d3.forceY(function (d) { return d.kind === "f" ? d.ty : d.y; }).strength(function (d) { return d.kind === "f" ? 0.25 : 0; }))
+      .force("collide", d3.forceCollide(function (d) { return d.kind === "h" ? 44 : d.kind === "p" ? d.R + 2 : d.r0 + (narrow ? 20 : 21); }).iterations(4));
+    for (var i = 0; i < 300; i++) sim.tick();
+    // funders that back a single program sit inside its ring; a short settle keeps dots of different sizes apart
+    programs.forEach(function (p) {
+      var n = p.excl.length; if (!n) return;
+      var big = p.excl.slice().sort(function (a, b) { return b.r0 - a.r0 || a.id.localeCompare(b.id); });
+      big.forEach(function (f, i) { var rr = n === 1 ? 0 : (p.R - 8) * Math.sqrt((i + 0.5) / n), an = i * 2.399963; f.x = p.x + rr * Math.cos(an); f.y = p.y + rr * Math.sin(an); f.vx = 0; f.vy = 0; });
+      var sm = d3.forceSimulation(big).stop().force("x", d3.forceX(p.x).strength(0.05)).force("y", d3.forceY(p.y).strength(0.05))
+        .force("c", d3.forceCollide(function (f) { return f.r0 + 1.8; }).iterations(4));
+      for (var q = 0; q < 240; q++) { sm.tick(); big.forEach(function (f) { var dx = f.x - p.x, dy = f.y - p.y, D = Math.hypot(dx, dy), lim = p.R - f.r0 - 3; if (D > lim && D > 0) { f.x = p.x + dx / D * lim; f.y = p.y + dy / D * lim; } }); }
+    });
+    // names that are always shown: keep them clear of rings, program names, dots and each other
+    var placed = programs.map(function (p) { return p.box; });
+    function lbox(d, mode) { var w = d.fw, hh = d.fh, r = d.r0 + (d.repeat ? 8 : 6);
+      if (mode === "r") return [d.x + r, d.y - hh / 2, d.x + r + w, d.y + hh / 2];
+      if (mode === "l") return [d.x - r - w, d.y - hh / 2, d.x - r, d.y + hh / 2];
+      if (mode === "t") return [d.x - w / 2, d.y - r - hh, d.x + w / 2, d.y - r];
+      return [d.x - w / 2, d.y + r, d.x + w / 2, d.y + r + hh]; }
+    function hitsCircle(b, x, y, r) { var qx = Math.max(b[0], Math.min(x, b[2])), qy = Math.max(b[1], Math.min(y, b[3])); return Math.hypot(qx - x, qy - y) < r; }
+    function score(d, b) { var n = 0; if (b[0] < 3 || b[2] > W - 3 || b[1] < 3 || b[3] > H - 3) n += 5;
+      programs.forEach(function (p) { if (hitsCircle(b, p.x, p.y, p.R + 2)) n += 3; });
+      [hub].concat(repeats).forEach(function (o) { if (o !== d && hitsCircle(b, o.x, o.y, o.r0 + 5)) n += 4; });
+      placed.forEach(function (q) { if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) n += 3; }); return n; }
+    [hub].concat(repeats.slice().sort(function (a, b) { return b.programs.length - a.programs.length || a.id.localeCompare(b.id); })).forEach(function (d) {
+      var order2 = d.x >= cx ? ["r", "l", "b", "t"] : ["l", "r", "b", "t"], best = order2[0], bs = 1e9;
+      order2.forEach(function (m) { var sc = score(d, lbox(d, m)); if (sc < bs) { bs = sc; best = m; } });
+      d.lmode = best; placed.push(lbox(d, best));
+    });
+    others.forEach(function (f) { if (!f.repeat) { var w = f.fw, right = f.x >= f.home.x; f.lmode = right ? (f.x + f.r0 + 6 + w > W - 3 ? "l" : "r") : (f.x - f.r0 - 6 - w < 3 ? "r" : "l"); } });
+    // lines stop at the edge of each ring
+    spokeSel.each(function (p) { var dx = p.x - cx, dy = p.y - cy, D = Math.hypot(dx, dy) || 1; d3.select(this).attr("x1", cx).attr("y1", cy).attr("x2", p.x - dx / D * p.R).attr("y2", p.y - dy / D * p.R); });
+    tieSel.each(function (t) { var dx = t.p.x - t.f.x, dy = t.p.y - t.f.y, D = Math.hypot(dx, dy) || 1; d3.select(this).attr("x1", t.f.x).attr("y1", t.f.y).attr("x2", t.p.x - dx / D * t.p.R).attr("y2", t.p.y - dy / D * t.p.R); });
+    ringSel.attr("transform", function (p) { return "translate(" + p.x + "," + p.y + ")"; });
+    plabSel.each(function (p) { var t = d3.select(this).select("text"); t.selectAll("tspan").remove(); p.lines.forEach(function (ln) { t.append("tspan").text(ln); }); });
+  }
+  // box of a program name around its ring centre, in screen pixels at zoom kK
+  function plbox(p, kK) {
+    var R = p.R * kK, w = p.lwF, hh = p.lh, dx = p.ldx * kK;
+    if (p.mode === "t") return [dx - w / 2, -(R + 6 + hh), dx + w / 2, -(R + 4)];
+    if (p.mode === "b") return [dx - w / 2, R + 4, dx + w / 2, R + 6 + hh];
+    if (p.mode === "l") return [-(R + 8 + w), -hh / 2, -(R + 6), hh / 2];
+    return [R + 6, -hh / 2, R + 8 + w, hh / 2];
+  }
+  function place() {
+    nodeSel.attr("transform", function (d) { return "translate(" + d.x + "," + d.y + ") scale(" + d.r + ")"; });
+    flabSel.attr("transform", function (d) { return "translate(" + d.x + "," + d.y + ") scale(" + (1 / K) + ")"; });
+    flabSel.select("text").each(function (d) {
+      var off = d.r * K + (d.repeat ? 3.4 : 0) + 6, t = d3.select(this), m = d.lmode || "r", n = d.flines.length;
+      t.attr("text-anchor", m === "r" ? "start" : m === "l" ? "end" : "middle");
+      t.selectAll("tspan").attr("x", m === "r" ? off : m === "l" ? -off : 0)
+        .attr("y", function (ln, i) { return m === "t" ? -off - 3 - (n - 1 - i) * 13 : m === "b" ? off + 10 + i * 13 : (i - (n - 1) / 2) * 13 + 4; });
+    });
+    plabSel.attr("transform", function (p) { return "translate(" + p.x + "," + p.y + ") scale(" + (1 / K) + ")"; });
+    plabSel.each(function (p) {
+      var b = plbox(p, K), side = p.mode === "l" || p.mode === "r", x = p.mode === "l" ? b[2] - 2 : p.mode === "r" ? b[0] + 2 : (b[0] + b[2]) / 2;
+      d3.select(this).select("text").attr("text-anchor", p.mode === "l" ? "end" : p.mode === "r" ? "start" : "middle")
+        .selectAll("tspan").attr("x", x).attr("y", function (ln, i) { return b[1] + 11 + i * 14; });
+    });
+    svg.classed("zoomed", K >= 1.7);
+  }
+
+  // ---- what is visible, what is highlighted --------------------------------------------------
+  function visible(p) { return state.areas.has(p.area) && p.year <= state.year; }
+  function vis(list) { return list.filter(visible); }
+  function paint() {
+    var prog = state.hoverP || (state.program ? byId.get(state.program) : null);
+    var focus = state.hover && !state.hover.isHub ? state.hover : (state.hoverP ? null : (state.funder ? fmap.get(state.funder) : null));
+    var hlF = null, hlP = null;
+    if (focus) { hlF = new Set([focus.id, HUB]); hlP = new Set(focus.vp); focus.vp.forEach(function (p) { p.funders.forEach(function (n) { hlF.add(n); }); }); }
+    else if (prog) { hlF = new Set(prog.funders); hlP = new Set([prog]); }
+    spokeSel.classed("off", function (p) { return !visible(p); }).classed("dim", function (p) { return hlP && !hlP.has(p); });
+    tieSel.classed("off", function (t) { return !visible(t.p); }).classed("dim", function (t) { return hlP && !(focus ? t.f === focus : t.p === prog); });
+    ringSel.classed("off", function (p) { return !visible(p); }).classed("dim", function (p) { return hlP && !hlP.has(p); }).classed("hl", function (p) { return hlP && hlP.has(p); });
+    plabSel.classed("off", function (p) { return !visible(p); }).classed("dim", function (p) { return hlP && !hlP.has(p); });
+    nodeSel.classed("off", function (d) { return !d.on; }).classed("dim", function (d) { return hlF && !hlF.has(d.id); })
+      .classed("selected", function (d) { return d === focus || (!state.hover && !state.hoverP && state.funder === d.id); });
+    var few = hlF ? hlF.size <= 9 : false;
+    flabSel.classed("off", function (d) { return !d.on; }).classed("dim", function (d) { return hlF && !hlF.has(d.id); })
+      .classed("strong", function (d) { return d.isHub || d === focus; })
+      .classed("on", function (d) { if (d.isHub || d.repeat || d === focus) return true; return hlF && hlF.has(d.id) && few; });
+    place();
+  }
+  function render() {
+    var vp = programs.filter(visible);
+    if (state.program && !visible(byId.get(state.program))) state.program = null;
+    funders.forEach(function (f) { f.vp = vis(f.programs); f.on = f.isHub ? vp.length > 0 : f.vp.length > 0; f.r = f.r0; });
+    if (state.funder && !fmap.get(state.funder).on) state.funder = null;
+    if (state.hover && !state.hover.on) state.hover = null;
+    if (state.hoverP && !visible(state.hoverP)) state.hoverP = null;
+    var shown = others.filter(function (f) { return f.on; });
+    quad = d3.quadtree().x(function (d) { return d.x; }).y(function (d) { return d.y; }).addAll(funders.filter(function (f) { return f.on; }));
+    paint();
+    document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", state.areas.has(c.getAttribute("data-area")) ? "true" : "false"); });
+    sel.value = state.program || "";
+    Array.prototype.forEach.call(sel.options, function (o) { if (o.value) o.disabled = !visible(byId.get(o.value)); });
+    yrOut.textContent = String(state.year);
+    document.getElementById("status").textContent = vp.length ? "Showing " + plural(shown.length, "funder", "funders") + " besides the foundation, in " + plural(vp.length, "program", "programs") + "." : "";
+    document.getElementById("empty").hidden = vp.length > 0;
+    renderPanel(vp, shown); renderTable(); renderBubbles();
+  }
+
+  // ---- details panel -------------------------------------------------------------------------
+  var panel = document.getElementById("panel");
+  function backBtn() { return h("button", { class: "back", type: "button", on: { click: function () { state.program = null; state.funder = null; render(); } } }, "Back to overview"); }
+  function progRow(p, meta) {
+    return h("li", null, h("button", { class: "rowbtn", type: "button", on: { click: function () { pickProgram(p.id); } } }, h("span", { class: "n" }, p.name), h("span", { class: "m" }, meta)));
+  }
+  function funderRow(f, meta) {
+    if (f.isHub) return h("li", null, h("span", { class: "plain" }, f.id));
+    return h("li", null, h("button", { class: "rowbtn", type: "button", on: { click: function () { pickFunder(f.id); } } }, h("span", { class: "n" }, f.id), h("span", { class: "m" }, meta || "")));
+  }
+  function renderPanel(vp, shown) {
+    panel.textContent = "";
+    if (state.program) {
+      var p = byId.get(state.program);
+      panel.appendChild(backBtn());
+      panel.appendChild(h("h3", null, p.name));
+      panel.appendChild(h("p", null, h("span", { class: "tag" }, dot(p.area), p.area)));
+      panel.appendChild(h("h4", null, "Year"));
+      panel.appendChild(h("p", null, String(p.year) + ". ", h("span", { class: "muted" }, p.year_note + ".")));
+      panel.appendChild(h("h4", null, "Amount"));
+      panel.appendChild(h("p", null, p.amount_label + ". ", h("span", { class: "muted" }, p.basis)));
+      panel.appendChild(h("h4", null, "Source check"));
+      panel.appendChild(h("p", { class: "muted" }, p.uncertain ? h("span", { class: "warn" }, "\u26a0 ") : null, p.check));
+      panel.appendChild(h("h4", null, "Sources"));
+      var sp = h("p", { class: "src" });
+      p.sources.forEach(function (x) { sp.appendChild(h("a", { href: x.url, target: "_blank", rel: "noopener" }, x.label)); });
+      panel.appendChild(sp);
+      panel.appendChild(h("h4", null, plural(p.funders.length, "funder", "funders") + ", including the foundation"));
+      var ul = h("ul");
+      p.members.forEach(function (f) { ul.appendChild(funderRow(f, f.isHub ? null : (f.vp.length > 1 ? f.vp.length + " programs" : null))); });
+      panel.appendChild(ul);
+    } else if (state.funder) {
+      var f = fmap.get(state.funder);
+      panel.appendChild(backBtn());
+      panel.appendChild(h("h3", null, f.id));
+      var tags = h("p"); f.areas.forEach(function (a) { tags.appendChild(h("span", { class: "tag" }, dot(a), a)); }); panel.appendChild(tags);
+      panel.appendChild(h("h4", null, "Endowment"));
+      panel.appendChild(f.endow == null ? h("p", { class: "muted" }, "No figure on the reference site.") : h("p", null, money(f.endow) + ". ", h("span", { class: "muted" }, f.endowNote + ". From the reference site; not re-checked.")));
+      var hiddenN = f.programs.length - f.vp.length;
+      panel.appendChild(h("h4", null, "Shares " + plural(f.vp.length, "program", "programs") + " with the Doris Duke Foundation"));
+      var ul2 = h("ul"); f.vp.forEach(function (p) { ul2.appendChild(progRow(p, String(p.year))); }); panel.appendChild(ul2);
+      if (hiddenN) panel.appendChild(h("p", { class: "muted" }, plural(hiddenN, "more program is", "more programs are") + " hidden by the filters."));
+    } else {
+      panel.appendChild(h("h3", null, "Overview"));
+      panel.appendChild(h("p", { class: "muted" }, "Pick a funder or a program here, or click one in the diagram."));
+      var top = shown.filter(function (f) { return f.vp.length > 1; }).sort(function (a, b) { return b.vp.length - a.vp.length || a.id.localeCompare(b.id); });
+      if (top.length) {
+        panel.appendChild(h("h4", null, "Funders in more than one program"));
+        var ul3 = h("ul"); top.forEach(function (f) { ul3.appendChild(funderRow(f, f.vp.length + " programs")); }); panel.appendChild(ul3);
+      }
+      if (vp.length) {
+        panel.appendChild(h("h4", null, "Programs, by number of funders"));
+        var ul4 = h("ul"); vp.slice().sort(function (a, b) { return b.funders.length - a.funders.length || a.name.localeCompare(b.name); }).forEach(function (p) { ul4.appendChild(progRow(p, plural(p.funders.length, "funder", "funders"))); });
+        panel.appendChild(ul4);
+      } else panel.appendChild(h("p", null, "Nothing to show with these filters."));
+    }
+  }
+
+  // ---- programs by year ----------------------------------------------------------------------
+  var bub = d3.select("#bub"), bubG = bub.append("g"), bubAxis = bub.append("g").attr("class", "axis"), bubNodes = null, bubW = 0;
+  function layoutBubbles() {
+    var el = document.getElementById("bub"); bubW = Math.max(300, Math.floor(el.getBoundingClientRect().width));
+    var small = bubW < 640, padL = 34, padR = 34;
+    var x = d3.scaleLinear().domain([Y0, Y1]).range([padL, bubW - padR]);
+    var rs = d3.scaleSqrt().domain([0, d3.max(programs, function (p) { return p.funders.length; })]).range([0, small ? 26 : 34]);
+    // circles settle above a baseline at y = 0; the chart height is then measured from what they need
+    bubNodes = programs.map(function (p) { return { p: p, r: rs(p.funders.length), x: x(p.year), y: -50 }; });
+    var sim = d3.forceSimulation(bubNodes).stop().force("x", d3.forceX(function (d) { return x(d.p.year); }).strength(1))
+      .force("y", d3.forceY(-46).strength(0.07)).force("c", d3.forceCollide(function (d) { return d.r + 2.5; }).iterations(3));
+    for (var i = 0; i < 400; i++) { sim.tick(); bubNodes.forEach(function (d) { d.x = x(d.p.year); d.y = Math.min(-d.r - 6, d.y); }); }   // a circle never leaves its year; it only moves up
+    var top = d3.min(bubNodes, function (d) { return d.y - d.r; });
+    // the largest programs are named in rows above the circles, each with a short leader line
+    var big = bubNodes.slice().sort(function (a, b) { return b.r - a.r; }).slice(0, 4).sort(function (a, b) { return a.x - b.x; }), rows = [];
+    big.forEach(function (d) { var w = d.p.name.length * 6.6 + 8; d.lx = Math.max(w / 2 + 2, Math.min(bubW - w / 2 - 2, d.x)); d.lv = 0;
+      while (rows[d.lv] && rows[d.lv].some(function (q) { return d.lx - w / 2 < q[1] && d.lx + w / 2 > q[0]; })) d.lv++;
+      (rows[d.lv] = rows[d.lv] || []).push([d.lx - w / 2, d.lx + w / 2]); });
+    var topPad = rows.length * 16 + 12, off = topPad - top, BH = off + 32;
+    bub.attr("viewBox", "0 0 " + bubW + " " + BH).attr("height", BH);
+    bubNodes.forEach(function (d) { d.y += off; });
+    bubAxis.selectAll("*").remove();
+    bubAxis.append("line").attr("x1", padL - 14).attr("x2", bubW - padR + 14).attr("y1", off).attr("y2", off);
+    d3.range(Y0, Y1 + 1).filter(function (y) { return (y - Y0) % (small ? 6 : 3) === 0; }).forEach(function (y) {
+      bubAxis.append("line").attr("x1", x(y)).attr("x2", x(y)).attr("y1", off).attr("y2", off + 5);
+      bubAxis.append("text").attr("x", x(y)).attr("y", off + 19).attr("text-anchor", "middle").text(y);
+    });
+    bubG.selectAll("line.lead").data(big, function (d) { return d.p.id; }).join("line").attr("class", "lead")
+      .attr("x1", function (d) { return d.x; }).attr("x2", function (d) { return d.x; }).attr("y1", function (d) { return topPad - 4 - d.lv * 16; }).attr("y2", function (d) { return d.y - d.r - 2; });
+    var g = bubG.selectAll("g.b").data(bubNodes, function (d) { return d.p.id; }).join(function (en) { var e = en.append("g").attr("class", "b"); e.append("circle"); return e; });
+    g.attr("transform", function (d) { return "translate(" + d.x + "," + d.y + ")"; });
+    g.select("circle").attr("r", function (d) { return d.r; }).style("fill", function (d) { return CVAR[d.p.area]; });
+    g.on("click", function (e, d) { if (!visible(d.p)) { state.areas.add(d.p.area); if (d.p.year > state.year) { state.year = Y1; yr.value = Y1; } } pickProgram(d.p.id); document.getElementById("neth").scrollIntoView({ behavior: "smooth", block: "start" }); })
+      .on("pointermove", function (e, d) { showTipAt(e, d.p.name, [d.p.year + ", " + plural(d.p.funders.length, "funder", "funders") + " including the foundation", d.p.area]); })
+      .on("pointerleave", hideTip);
+    bubG.selectAll("text.bl").data(big, function (d) { return d.p.id; }).join("text").attr("class", "bl").attr("text-anchor", "middle")
+      .attr("x", function (d) { return d.lx; }).attr("y", function (d) { return topPad - 9 - d.lv * 16; }).text(function (d) { return d.p.name; });
+  }
+  function renderBubbles() { bubG.selectAll("g.b").classed("dim", function (d) { return !visible(d.p); }).classed("cur", function (d) { return state.program === d.p.id; }); }
+
+  // ---- table view ----------------------------------------------------------------------------
+  var table = document.getElementById("ptable"), rows = new Map();
+  (function buildTable() {
+    table.appendChild(h("thead", null, h("tr", null, h("th", null, "Program"), h("th", null, "DDF program area"), h("th", { class: "num" }, "Year"),
+      h("th", { class: "num" }, "Amount"), h("th", { class: "num" }, "Funders, incl. DDF"), h("th", null, "Source check"), h("th", null, "Sources"))));
+    var tb = h("tbody");
+    programs.slice().sort(function (a, b) { return b.funders.length - a.funders.length || a.name.localeCompare(b.name); }).forEach(function (p) {
+      var src = h("td", { class: "srcs", "data-l": "Sources" });
+      p.sources.forEach(function (x) { src.appendChild(h("a", { href: x.url, target: "_blank", rel: "noopener" }, x.label)); });
+      var tr = h("tr", null,
+        h("td", { class: "name", "data-l": "Program" }, h("button", { class: "linkbtn", type: "button", on: { click: function () {
+          if (!visible(p)) { state.areas.add(p.area); if (p.year > state.year) { state.year = Y1; yr.value = Y1; } }
+          pickProgram(p.id); document.getElementById("neth").scrollIntoView({ behavior: "smooth", block: "start" });
+        } } }, p.name)),
+        h("td", { class: "area", "data-l": "Area" }, h("span", { class: "dot", style: "background:" + CVAR[p.area] }), p.area),
+        h("td", { class: "num", "data-l": "Year" }, String(p.year)),
+        h("td", { class: "num", "data-l": "Amount" }, p.amount_label),
+        h("td", { class: "num", "data-l": "Funders, incl. DDF" }, String(p.funders.length)),
+        h("td", { class: "check", "data-l": "Source check" }, p.uncertain ? h("span", { class: "warn" }, "\u26a0 ") : null, p.check),
+        src);
+      rows.set(p.id, tr); tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+  })();
+  function renderTable() { rows.forEach(function (tr, id) { tr.classList.toggle("hidden", !visible(byId.get(id))); tr.classList.toggle("current", state.program === id); }); }
+
+  // ---- key -----------------------------------------------------------------------------------
+  (function key() {
+    var k = document.getElementById("key");
+    function ic(w, draw) { var g = s("svg", { width: w, height: 30, "aria-hidden": "true" }); draw(g); return g; }
+    function ln(g, x1, x2, w, dash) { g.appendChild(s("line", { x1: x1, x2: x2, y1: 15, y2: 15, style: "stroke:var(--link);stroke-linecap:round;stroke-width:" + w + (dash ? ";stroke-dasharray:2 5" : "") })); }
+    function item() { var sp = h("span"); for (var i = 0; i < arguments.length; i++) sp.appendChild(typeof arguments[i] === "string" ? document.createTextNode(arguments[i]) : arguments[i]); return sp; }
+    [0.1, 1, 10].forEach(function (b, i) { var r = rEndow(b);
+      k.appendChild(item(ic(2 * r + 4, function (g) { g.appendChild(s("circle", { cx: r + 2, cy: 15, r: r, style: "fill:var(--ink2)" })); }), (i === 0 ? "Endowment " : "") + (b >= 1 ? "$" + b + "B" : "$" + (b * 1000) + "M"))); });
+    k.appendChild(item(ic(16, function (g) { g.appendChild(s("circle", { cx: 8, cy: 15, r: 4.6, style: "fill:var(--paper);stroke:var(--ink2);stroke-width:1.9" })); }), "No endowment figure"));
+    k.appendChild(item(ic(24, function (g) { g.appendChild(s("circle", { cx: 12, cy: 15, r: 5.6, style: "fill:var(--ink2)" })); g.appendChild(s("circle", { cx: 12, cy: 15, r: 9, style: "fill:none;stroke:var(--ink);stroke-width:1.6" })); }), "In more than one program"));
+    [3, 30, 300].forEach(function (m, i) { k.appendChild(item(ic(26, function (g) { ln(g, 2, 24, wOf({ amount_musd: m })); }), (i === 0 ? "Program size " : "") + "$" + m + "M")); });
+    k.appendChild(item(ic(26, function (g) { ln(g, 2, 24, 1.3, true); }), "No amount stated"));
+    k.appendChild(item(ic(24, function (g) { g.appendChild(s("circle", { cx: 12, cy: 15, r: 9, style: "fill:var(--ink2);fill-opacity:.1;stroke:var(--ink2);stroke-width:1.6" })); }), "Program, in the color of its area"));
+  })();
+
+  // ---- pointer: the nearest dot wins, then the ring or its name -----------------------------
+  function hitFunder(pt) { if (!quad) return null; var d = quad.find(pt[0], pt[1], 26); return d && Math.hypot(d.x - pt[0], d.y - pt[1]) <= Math.max(d.r + 4, 10 / K) ? d : null; }
+  function hitProgram(pt) {
+    for (var i = 0; i < programs.length; i++) { var p = programs[i]; if (!visible(p)) continue;
+      if (Math.hypot(pt[0] - p.x, pt[1] - p.y) <= p.R + 3) return p;
+      var lx = (pt[0] - p.x) * K, ly = (pt[1] - p.y) * K, b = plbox(p, K);
+      if (lx >= b[0] - 3 && lx <= b[2] + 3 && ly >= b[1] - 3 && ly <= b[3] + 3) return p; }
+    return null;
+  }
+  function showTipAt(e, title, lines) {
+    tip.textContent = ""; tip.appendChild(h("b", null, title)); (lines || []).forEach(function (t) { tip.appendChild(h("div", null, t)); });
+    tip.hidden = false;
+    var tw = tip.offsetWidth, th = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    tip.style.left = Math.max(6, Math.min(vw - tw - 6, e.clientX + 14)) + "px";
+    tip.style.top = (e.clientY - th - 12 < 6 ? e.clientY + 18 : e.clientY - th - 12) + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+  function funderTip(e, d) {
+    if (d.isHub) return showTipAt(e, d.id, ["Part of every program shown", "Endowment: " + money(d.endow)]);
+    var lines = ["Endowment: " + (d.endow == null ? "no figure" : money(d.endow)), "Shares " + plural(d.vp.length, "program", "programs") + " with the foundation:"];
+    d.vp.slice(0, 5).forEach(function (p) { lines.push("\u2022 " + p.name); });
+    showTipAt(e, d.id, lines);
+  }
+  function programTip(e, p) { showTipAt(e, p.name, [p.year + ", " + p.area, plural(p.funders.length, "funder", "funders") + " including the foundation", "Amount: " + p.amount_label]); }
+  svg.on("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var pt = d3.pointer(e, layer.node()), d = hitFunder(pt), p = d ? null : hitProgram(pt);
+    svg.classed("hot", !!(d || p));
+    if (d) funderTip(e, d); else if (p) programTip(e, p); else hideTip();
+    if (d !== state.hover || p !== state.hoverP) { state.hover = d; state.hoverP = p; paint(); }
+  }).on("pointerleave", function () { hideTip(); svg.classed("hot", false); if (state.hover || state.hoverP) { state.hover = null; state.hoverP = null; paint(); } })
+    .on("click", function (e) {
+      var pt = d3.pointer(e, layer.node()), d = hitFunder(pt), p = d ? null : hitProgram(pt), touch = e.pointerType === "touch" || narrow;
+      if (d) { pickFunder(d.id); if (touch) funderTip(e, d); }
+      else if (p) { pickProgram(p.id); if (touch) programTip(e, p); }
+      else if (state.funder || state.program) { state.funder = null; state.program = null; hideTip(); render(); }
+    });
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  // ---- go ------------------------------------------------------------------------------------
+  var lastW = 0, timer = null;
+  function relayout() { layout(); layoutBubbles(); lastW = W; render(); }
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { if (Math.abs(graph.clientWidth - lastW) > 24) relayout(); }, 180); });
+  relayout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(); });
+  window.__net = { funders: funders, programs: programs, state: state, render: render, bubbles: function () { return bubNodes; } }; // for automated checks
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Palette check, 2026-12-17 — Arts, Child Well-being, Environment, Medical Research = #257de0,#f47230,#00b894,#AA3377
+Palette (light, surface #ffffff, categorical): 4 slots
+  [PASS] Lightness band         all 4 inside L 0.43–0.78
+  [PASS] Chroma floor           all 4 >= 0.1
+  [PASS] CVD separation         worst all-pairs #00b894↔#f47230 ΔE 12.6 (deutan) · tritan 10.8
+  [PASS] Normal-vision floor    worst all-pairs #00b894↔#257de0 ΔE 23.0 (normal)
+  [WARN] Contrast vs surface    below 3:1 — relief required (visible labels or table view): [["#f47230",2.88],["#00b894",2.54]]
+
+  → NO CHECK FAILS, but act on each WARN  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+Palette (dark, surface #191919, categorical): 4 slots
+  [PASS] Lightness band         all 4 inside L 0.48–0.7
+  [PASS] Chroma floor           all 4 >= 0.1
+  [PASS] CVD separation         worst all-pairs #00b894↔#f47230 ΔE 12.6 (deutan) · tritan 10.8
+  [PASS] Normal-vision floor    worst all-pairs #00b894↔#257de0 ΔE 23.0 (normal)
+  [WARN] Contrast vs surface    below 3:1 — relief required (visible labels or table view): [["#AA3377",2.89]]
+
+  → NO CHECK FAILS, but act on each WARN  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)

@@ -1,0 +1,528 @@
+{
+  "meta": {
+    "checked_on": "2026-12-17",
+    "hub": "Doris Duke Foundation",
+    "starting_list": {
+      "label": "DDF Funders Network, Prof. Hong Qu",
+      "url": "https://ddf-constellation.vercel.app/"
+    },
+    "areas": [
+      "Arts",
+      "Child Well-being",
+      "Environment",
+      "Medical Research"
+    ],
+    "areas_source": {
+      "label": "Program names in the dorisduke.org navigation",
+      "url": "https://www.dorisduke.org/"
+    },
+    "ring_order": [
+      "national-dance-project",
+      "map-fund",
+      "mosaic-network-and-fund",
+      "artist-relief",
+      "ddf-ford-technology-grants",
+      "humanity-ai",
+      "artists-make-technology",
+      "catalyst-fund",
+      "tribal-nations-conservation-pledge",
+      "think-of-us",
+      "opt-in-for-families",
+      "covid-19-frcs",
+      "pathways-for-health-research"
+    ],
+    "endowments": {
+      "Doris Duke Foundation": [
+        2.19,
+        "FY23 AUM"
+      ],
+      "Ford Foundation": [
+        15.8,
+        "FY23 AUM"
+      ],
+      "Hewlett Foundation": [
+        13.34,
+        "FY23 AUM"
+      ],
+      "MacArthur Foundation": [
+        8.68,
+        "FY23 AUM"
+      ],
+      "Moore Foundation": [
+        8.77,
+        "FY23 AUM"
+      ],
+      "Packard Foundation": [
+        8.33,
+        "FY23 AUM"
+      ],
+      "Mellon Foundation": [
+        8.11,
+        "FY23 AUM"
+      ],
+      "Hilton Foundation": [
+        7.1,
+        "FY23 AUM"
+      ],
+      "Duke Endowment": [
+        5.02,
+        "2024 total assets, annual report"
+      ],
+      "Annie E. Casey Foundation": [
+        3.44,
+        "FY23 AUM"
+      ],
+      "John Templeton Foundation": [
+        3.4,
+        "FY23 AUM"
+      ],
+      "Wyss Foundation": [
+        2.45,
+        "FY23 AUM"
+      ],
+      "Lumina Foundation": [
+        1.45,
+        "FY23 AUM"
+      ],
+      "Rockefeller Brothers Fund": [
+        1.41,
+        "FY23 AUM"
+      ],
+      "Surdna Foundation": [
+        1.2,
+        "2023 total assets"
+      ],
+      "Siegel Family Endowment": [
+        0.57,
+        "2024 total assets"
+      ],
+      "Nathan Cummings Foundation": [
+        0.48,
+        "2024 total assets"
+      ],
+      "Omidyar Network": [
+        0.39,
+        "2023 total assets"
+      ],
+      "Andy Warhol Foundation": [
+        0.36,
+        "2023 total assets"
+      ],
+      "Altman Foundation": [
+        0.29,
+        "2024 total assets"
+      ],
+      "Robertson Foundation": [
+        0.28,
+        "total assets, year not stated"
+      ],
+      "Helen Frankenthaler Foundation": [
+        0.17,
+        "2024 total assets"
+      ],
+      "Mozilla Foundation": [
+        0.12,
+        "2024 total assets"
+      ],
+      "Kapor Foundation": [
+        0.12,
+        "total assets, year not stated"
+      ]
+    },
+    "endowment_note": "Endowment figures are the ones shown on the reference site (assets under management for FY23, or total assets from filings). They were not re-checked.",
+    "author": "Andrés Pérez"
+  },
+  "programs": [
+    {
+      "id": "humanity-ai",
+      "name": "Humanity AI",
+      "area": "Arts",
+      "year": 2025,
+      "year_note": "Announced Oct. 14, 2025",
+      "amount_musd": 500,
+      "amount_label": "$500M",
+      "basis": "Coalition commitment over five years. The press release says a pooled fund is managed by Rockefeller Philanthropy Advisors. No amount per funder is given.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Ford Foundation",
+        "Lumina Foundation",
+        "Kapor Foundation",
+        "MacArthur Foundation",
+        "Mellon Foundation",
+        "Mozilla Foundation",
+        "Omidyar Network",
+        "Packard Foundation",
+        "Siegel Family Endowment"
+      ],
+      "sources": [
+        {
+          "label": "MacArthur Foundation press release, Oct. 14, 2025",
+          "url": "https://www.macfound.org/press/press-releases/humanity-ai-commits-500-million-to-build-a-people-centered-future-for-ai"
+        }
+      ],
+      "check": "Funder list, amount and date match the source.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "artists-make-technology",
+      "name": "Artists Make Technology",
+      "area": "Arts",
+      "year": 2026,
+      "year_note": "Announced Jan. 7, 2026",
+      "amount_musd": 11,
+      "amount_label": "$11M",
+      "basis": "Three-year goal. $6.5M had been committed at launch. No amount per funder is given.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Mozilla Foundation",
+        "Hewlett Foundation",
+        "MacArthur Foundation",
+        "Ford Foundation",
+        "Omidyar Network"
+      ],
+      "sources": [
+        {
+          "label": "Doris Duke Foundation announcement, Jan. 7, 2026",
+          "url": "https://dorisduke.org/news/doris-duke-foundation-and-mozilla-foundation-announce-usd6-5m-commitment-to-ensure-performing-artists-are-at-the-center-of-technology-innovation"
+        },
+        {
+          "label": "Mozilla Foundation, Artists Make Technology page",
+          "url": "https://www.mozillafoundation.org/en/what-we-do/artists-make-technology/"
+        }
+      ],
+      "check": "The January announcement names four funders. MacArthur and Omidyar Network appear on Mozilla's page for the initiative.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "ddf-ford-technology-grants",
+      "name": "DDF and Ford technology grants",
+      "area": "Arts",
+      "year": 2026,
+      "year_note": "Announced July 6, 2026",
+      "amount_musd": 4,
+      "amount_label": "More than $4M",
+      "basis": "Grants over five years for technology in the performing arts. The sources do not say how the two foundations split the cost.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Ford Foundation"
+      ],
+      "sources": [
+        {
+          "label": "Doris Duke Foundation announcement, July 6, 2026",
+          "url": "https://www.dorisduke.org/news/doris-duke-foundation-announces-new-grants-supporting-technology-infrastructure-in-the-performing-arts"
+        },
+        {
+          "label": "American Theatre, July 6, 2026",
+          "url": "https://www.americantheatre.org/2026/07/06/duke-partners-with-ford-to-fund-performing-arts-tech-innovation/"
+        }
+      ],
+      "check": "Funders, amount and date match the sources.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "mosaic-network-and-fund",
+      "name": "Mosaic Network and Fund",
+      "area": "Arts",
+      "year": 2018,
+      "year_note": "Established in 2018; first grants announced Feb. 4, 2020",
+      "amount_musd": 4.5,
+      "amount_label": "$4.5M",
+      "basis": "First round of grants, to 27 arts groups in New York City (2020). The funder list is the fund's current donor roster, which is longer than the group that made the 2020 grants.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Altman Foundation",
+        "Mellon Foundation",
+        "Lily Auchincloss Foundation",
+        "Ford Foundation",
+        "Miranda Family Fund",
+        "Bloomberg Philanthropies",
+        "Howard Gilman Foundation",
+        "New York Community Trust",
+        "Booth Ferris Foundation",
+        "Mertz Gilmore Foundation",
+        "Rockefeller Brothers Fund",
+        "Cullman Foundation for the Arts",
+        "Grantmakers in the Arts",
+        "David Rockefeller Fund",
+        "Nathan Cummings Foundation",
+        "Harman Family Foundation",
+        "MacKenzie Scott and Dan Jewett",
+        "Deutsche Bank Americas Foundation",
+        "Jerome Foundation",
+        "Stavros Niarchos Foundation",
+        "Dreyfus Foundation",
+        "Lambent Foundation",
+        "Surdna Foundation",
+        "Matisse Foundation",
+        "Laurie M. Tisch Illumination Fund"
+      ],
+      "sources": [
+        {
+          "label": "New York Community Trust, Mosaic Network and Fund page",
+          "url": "https://thenytrust.org/collaborative-fund/mosaic-network-and-fund"
+        },
+        {
+          "label": "Philanthropy New York, Feb. 4, 2020",
+          "url": "https://philanthropynewyork.org/news/mosaic-network-and-fund-new-york-community-trust-grants-45-million-arts-nonprofits-color-new"
+        }
+      ],
+      "check": "Roster and amount match the sources. The roster lists the Doris Duke Foundation and the Doris Duke Foundation for Islamic Art separately; this site counts them as one funder.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "artist-relief",
+      "name": "Artist Relief",
+      "area": "Arts",
+      "year": 2020,
+      "year_note": "Launched April 8, 2020",
+      "amount_musd": 10,
+      "amount_label": "$10M",
+      "basis": "Launch total: a $5M seed gift from the Mellon Foundation matched by $5M from the other funders listed.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Mellon Foundation",
+        "7|G Foundation",
+        "Gottlieb Foundation",
+        "Amazon Literary Partnership",
+        "Andy Warhol Foundation",
+        "Arison Arts Foundation",
+        "Emily Hall Tremaine Foundation",
+        "Ford Foundation",
+        "Helen Frankenthaler Foundation",
+        "Jerome Foundation",
+        "Joan Mitchell Foundation",
+        "Knight Foundation",
+        "Kraus Family Foundation",
+        "Neiman Foundation",
+        "Metabolic Studio",
+        "Mike Kelley Foundation",
+        "Pritzker Pucker Family Foundation",
+        "Richard Salomon Family Foundation",
+        "Robert Rauschenberg Foundation",
+        "Hostetler and Wrigley Family Foundation",
+        "Teiger Foundation",
+        "Wallace Foundation",
+        "Willem de Kooning Foundation"
+      ],
+      "sources": [
+        {
+          "label": "Artist Relief launch release, April 8, 2020 (PDF)",
+          "url": "https://www.joanmitchellfoundation.org/uploads/pdf/Artist-Relief_Press-Release-20200408.pdf"
+        },
+        {
+          "label": "Academy of American Poets copy of the release",
+          "url": "https://poets.org/coalition-arts-funders-launches-emergency-artist-relief-fund"
+        }
+      ],
+      "check": "Uncertain: the two copies of the launch release differ. The copy on poets.org also lists the Open Society Foundations; the PDF does not. This site follows the PDF.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "map-fund",
+      "name": "MAP Fund regranting",
+      "area": "Arts",
+      "year": 2008,
+      "year_note": "Doris Duke became the primary funder in 2008; Mellon joined in 2010. The December 2024 article says both were ending this support",
+      "amount_musd": 28.6,
+      "amount_label": "$28.6M",
+      "basis": "Cumulative: $21.8M from the Doris Duke Foundation since 2008 plus $6.8M from the Mellon Foundation since 2010. These are parallel grants to one regranting program, not a pooled fund.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Mellon Foundation"
+      ],
+      "sources": [
+        {
+          "label": "American Theatre, Dec. 13, 2024",
+          "url": "https://www.americantheatre.org/2024/12/13/map-fund-retires-national-grant-program/"
+        }
+      ],
+      "check": "Funders, years and both amounts match the source. $28.6M is the sum of the two figures.",
+      "per_funder_amounts": true
+    },
+    {
+      "id": "national-dance-project",
+      "name": "National Dance Project",
+      "area": "Arts",
+      "year": 2025,
+      "year_note": "Reported Sept. 9, 2025. The program is older; the source does not say when each funder joined",
+      "amount_musd": 2,
+      "amount_label": "$2M",
+      "basis": "2025 production awards to 20 dance projects. This is what the program awarded that year, not what the funders gave.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Mellon Foundation"
+      ],
+      "sources": [
+        {
+          "label": "New England Foundation for the Arts, Sept. 9, 2025",
+          "url": "https://www.nefa.org/node/14279"
+        }
+      ],
+      "check": "The source names both as lead funders. It also names the Aliad Fund at the Boston Foundation for special initiatives; that fund is not shown here.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "tribal-nations-conservation-pledge",
+      "name": "Tribal Nations Conservation Pledge",
+      "area": "Environment",
+      "year": 2023,
+      "year_note": "Reported March 29, 2023",
+      "amount_musd": 102.5,
+      "amount_label": "$102.5M",
+      "basis": "Pledge over five years by 15 grant makers. The source gives no amount per funder.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Alaska Conservation Foundation",
+        "Christensen Fund",
+        "Decolonizing Wealth Project",
+        "Moore Foundation",
+        "Grousemont Foundation",
+        "J.M. Kaplan Fund",
+        "Packard Foundation",
+        "Resources Legacy Fund",
+        "Re:wild",
+        "Walton Family Foundation",
+        "Water Foundation",
+        "Wilburforce Foundation",
+        "Hewlett Foundation",
+        "Wyss Foundation"
+      ],
+      "sources": [
+        {
+          "label": "Chronicle of Philanthropy, March 29, 2023",
+          "url": "https://www.philanthropy.com/article/15-grant-makers-pool-102-5-million-for-indigenous-led-conservation-efforts"
+        }
+      ],
+      "check": "All 15 funders, the amount and the date match the source.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "catalyst-fund",
+      "name": "Landscape Conservation Catalyst Fund",
+      "area": "Environment",
+      "year": 2019,
+      "year_note": "Launched Jan. 10, 2019",
+      "amount_musd": 1,
+      "amount_label": "At least $1M",
+      "basis": "Amount the launch announcement said the fund would distribute in its first three years. No fund total was found.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Hewlett Foundation"
+      ],
+      "sources": [
+        {
+          "label": "Network for Landscape Conservation, Jan. 10, 2019",
+          "url": "https://landscapeconservation.org/?p=5513"
+        },
+        {
+          "label": "Catalyst Fund 2019 grant descriptions (PDF)",
+          "url": "https://landscapeconservation.org/wp-content/uploads/2017/12/Catalyst-Fund_2019-Grants-Descriptions_Final.pdf"
+        }
+      ],
+      "check": "Funders and launch year match the sources. The starting list showed $2.5M; that figure was not found in either source, so it is not used.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "opt-in-for-families",
+      "name": "OPT-In for Families",
+      "area": "Child Well-being",
+      "year": 2024,
+      "year_note": "Announced March 11, 2024",
+      "amount_musd": 33,
+      "amount_label": "$33M",
+      "basis": "Initiative total over three years. The announcement says the coalition of funders includes these three and gives no amount per funder.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Duke Endowment",
+        "Aviv Foundation"
+      ],
+      "sources": [
+        {
+          "label": "Doris Duke Foundation announcement, March 11, 2024",
+          "url": "https://dorisduke.org/news/doris-duke-foundation-launches-new-opt-in-for-families-initiative-to-refocus-the-child-welfare-system-on-prevention"
+        }
+      ],
+      "check": "Funders, amount and date match the source.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "think-of-us",
+      "name": "Think of Us",
+      "area": "Child Well-being",
+      "year": 2023,
+      "year_note": "Audacious Project award made in 2023",
+      "amount_musd": 47.5,
+      "amount_label": "$47.5M",
+      "basis": "Audacious Project award to Think of Us. The source names the four foundations as Think of Us funders; it does not say they paid part of this award.",
+      "funders": [
+        "Doris Duke Foundation",
+        "Annie E. Casey Foundation",
+        "Hilton Foundation",
+        "Aviv Foundation",
+        "Audacious Project"
+      ],
+      "sources": [
+        {
+          "label": "Inside Philanthropy, May 22, 2024",
+          "url": "https://www.insidephilanthropy.com/home/2024/5/22/seven-funders-working-to-improve-child-welfare-and-foster-care"
+        }
+      ],
+      "check": "Uncertain: the funders and the award match the source, but the link between the four foundations and the $47.5M is not stated.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "pathways-for-health-research",
+      "name": "Collective to Strengthen Pathways for Health Research",
+      "area": "Medical Research",
+      "year": 2024,
+      "year_note": "Reported Oct. 18, 2024; the source gives no launch year",
+      "amount_musd": null,
+      "amount_label": "Not stated",
+      "basis": "The source gives no dollar amount.",
+      "funders": [
+        "Doris Duke Foundation",
+        "American Cancer Society",
+        "American Heart Association",
+        "Burroughs Wellcome Fund",
+        "Dana Foundation",
+        "Donaghue Foundation",
+        "Robertson Foundation",
+        "Susan G. Komen"
+      ],
+      "sources": [
+        {
+          "label": "Doris Duke Foundation article, Oct. 18, 2024",
+          "url": "https://www.dorisduke.org/news--insights/articles/revisiting-research-pathways"
+        }
+      ],
+      "check": "All eight members match the source.",
+      "per_funder_amounts": false
+    },
+    {
+      "id": "covid-19-frcs",
+      "name": "COVID-19 Fund to Retain Clinical Scientists",
+      "area": "Medical Research",
+      "year": 2021,
+      "year_note": "Awards announced Nov. 17, 2021",
+      "amount_musd": 12.1,
+      "amount_label": "$12.1M",
+      "basis": "First awards, to 22 medical schools. The release gives no amount per funder.",
+      "funders": [
+        "Doris Duke Foundation",
+        "American Heart Association",
+        "Burroughs Wellcome Fund",
+        "John Templeton Foundation",
+        "Rita Allen Foundation",
+        "Walder Foundation"
+      ],
+      "sources": [
+        {
+          "label": "Doris Duke Foundation press release, Nov. 2021 (PDF)",
+          "url": "https://www.dorisduke.org/siteassets/news--insights/2021-press-releases/11.16.21-covid19-frcs-press-release.pdf"
+        }
+      ],
+      "check": "All six funders and the amount match the source.",
+      "per_funder_amounts": false
+    }
+  ]
+}
